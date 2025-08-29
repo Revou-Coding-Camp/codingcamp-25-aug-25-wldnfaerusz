@@ -1,308 +1,85 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wildan Faerus Salzi</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f7f7fa;
-            color: #222;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-        .profile-img {
-            width: 130px;
-            height: 150px;
-            border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-18px); }
-            100% { transform: translateY(0); }
-        }
-        .header {
-            text-align: center;
-            padding: 60px 20px;
-            background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            backdrop-filter: blur(8px);
-            border-radius: 20px;
-            margin-bottom: 40px;
-            transition: box-shadow 0.3s;
-        }
-        .header:hover {
-            box-shadow: 0 16px 48px 0 rgba(31, 38, 135, 0.45);
-        }
-        .section {
-            padding: 48px 0 32px 0;
-            margin-bottom: 24px;
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 4px 32px 0 rgba(31,38,135,0.07);
-            opacity: 1 !important;
-            transform: none !important;
-        }
-        .card {
-            background: #f8f9fb;
-            border: none;
-            color: #222;
-            border-radius: 16px;
-            box-shadow: 0 2px 12px 0 rgba(31,38,135,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-            margin-bottom: 24px;
-        }
-        .card:hover {
-            transform: scale(1.07) translateY(-8px);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-        }
-        .btn-primary, .btn-dark {
-            border-radius: 30px;
-            padding: 8px 28px;
-            font-weight: 600;
-            margin: 0 8px 8px 0;
-            box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.10);
-            transition: background 0.3s, transform 0.2s;
-        }
-        .btn-primary:hover, .btn-dark:hover {
-            transform: translateY(-3px) scale(1.05);
-            filter: brightness(1.1);
-        }
-        ul {
-            background: #f8f9fb;
-            border-radius: 12px;
-            padding: 20px 30px;
-            box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.06);
-            color: #222;
-        }
-        li {
-            margin-bottom: 10px;
-            color: #222;
-        }
-        footer {
-            background: #181828;
-            color: #fff;
-            padding: 20px;
-            text-align: center;
-            border-radius: 10px;
-            margin-top: 20px;
-            box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.10);
-        }
-        a.text-white:hover {
-            color: #ffd700 !important;
-        }
-        @media (max-width: 768px) {
-            .header, .section, ul {
-                padding: 20px 10px;
-            }
-            .card {
-                margin-bottom: 20px;
-            }
-        }
-        /* Judul Section */
-        .section h2 {
-            font-size: 2.1rem;
-            font-weight: 700;
-            color: #7c3aed;
-            margin-bottom: 24px;
-            text-align: left;
-        }
-        .section.text-center h2 {
-            text-align: center;
-        }
-        .section ul, .section .row {
-            margin-top: 12px;
-        }
-        .section p, .section li, .section .card p {
-            color: #444;
-            font-size: 1.08rem;
-        }
-        .section .card h5, .section .card strong {
-            color: #222;
-            font-weight: 700;
-        }
-.hero-circle-bg {
-  background: #19192b url('https://www.transparenttextures.com/patterns/cubes.png');
-  min-height: 500px;
-  border-top-right-radius: 60px;
-  border-bottom-right-radius: 60px;
-  position: relative;
-  overflow: hidden;
-}
-.circle-outer {
-  width: 350px;
-  height: 350px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #7c3aed 60%, #4f46e5 100%);
-  border-radius: 50%;
-  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.25), 0 0 0 8px rgba(255,255,255,0.05);
-  position: relative;
-  animation: float 4s ease-in-out infinite;
-}
-.circle-inner {
-  width: 210px;
-  height: 210px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  border: 3px solid #fff;
-  box-shadow: 0 2px 16px 0 rgba(31,38,135,0.10);
-}
-.circle-photo {
-  width: 170px;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow: 0 2px 12px 0 rgba(31,38,135,0.10);
-}
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-18px); }
-  100% { transform: translateY(0); }
-}
-@media (max-width: 768px) {
-  .circle-outer { width: 220px; height: 220px; }
-  .circle-inner { width: 120px; height: 120px; }
-  .circle-photo { width: 90px; height: 90px; }
-}
-    </style>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Portfolio Website</title>
+   <link rel="stylesheet" href="asset/global.css">
+   <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
-<body style="background: #f7f7fa;">
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-3">
-      <div class="container">
-        <a class="navbar-brand fw-bold" style="font-size: 2rem; letter-spacing: 2px; color: #222;" href="#home">Wildan Faerus Salzi<span style='color:#7c3aed;'>.</span></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-            <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          </ul>
-          <a href="#" class="btn btn-primary ms-3 px-4 py-2" style="border-radius: 25px; background: #7c3aed; border: none;">Download CV</a>
-        </div>
+
+<body>
+   <header class="site-header">
+      <div class="nav container">
+         <a href="#" class="brand"><img src="asset/image/logo.png" alt="logo"></a>
+         <nav class="menu">
+            <a href="#home">Home</a>
+            <a href="#profile">Our Profile</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#message">Message Us</a>
+         </nav>
       </div>
-    </nav>
-    <!-- Hero Section -->
-    <div id="home" class="container-fluid" style="min-height: 90vh;">
-      <div class="row align-items-center" style="min-height: 80vh;">
-        <div class="col-lg-5 d-flex justify-content-center align-items-center">
-          <div class="hero-circle-bg d-flex justify-content-center align-items-center w-100 h-100">
-            <div class="circle-outer">
-              <div class="circle-inner">
-                <img src="foto linked.jpg" alt="Foto Profil" class="circle-photo">
-              </div>
+   </header>
+
+   <main>
+      <section id="home" class="hero container">
+         <div>
+            <h1 id="welcome-title">Hi Iam Wildan Faerus Salzi</h1>
+            <h2 id="welcome-title"> Welcome To Website</h2>
+            <p>Ini adalah website latihan pertama</p>
+         </div>
+      </section>
+
+      <section id="profile" class="container section-divider">
+         <h2>Our Headquarter</h2>
+         <div class="hq-list">
+            <div class="hq-item"><span class="dot"></span><p>Jakarta</p></div>
+            <div class="hq-item"><span class="dot"></span><p>Bandung</p></div>
+            <div class="hq-item"><span class="dot"></span><p>Surabaya</p></div>
+         </div>
+      </section>
+
+      <section id="message" class="container message-section">
+         <div class="form-wrap">
+            <h2>Message Us</h2>
+            <form id="contact-form">
+               <label>Nama
+                  <input id="name" name="name" type="text" placeholder="Nama" required>
+               </label>
+               <label>Tanggal Lahir
+                  <input id="birthdate" name="birthdate" type="date" required>
+               </label>
+               <fieldset class="gender">
+                  <legend>Jenis Kelamin</legend>
+                  <label><input type="radio" name="gender" value="Laki-Laki" required> Laki-Laki</label>
+                  <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+               </fieldset>
+               <label>Pesan
+                  <textarea id="message-text" name="message" rows="4" placeholder="Pesan" required></textarea>
+               </label>
+               <button type="submit" class="submit-btn">Submit</button>
+            </form>
+         </div>
+         <aside class="result-wrap">
+            <div class="result-box">
+               <p><strong>Current time:</strong> <span id="now"></span></p>
+               <p><strong>Nama:</strong> <span id="r-name">-</span></p>
+               <p><strong>Tanggal Lahir:</strong> <span id="r-birth">-</span></p>
+               <p><strong>Jenis Kelamin:</strong> <span id="r-gender">-</span></p>
+               <p><strong>Pesan:</strong> <span id="r-message">-</span></p>
             </div>
-          </div>
-        </div>
-        <div class="col-lg-7 px-5 py-5">
-          <h2 class="fw-light" style="font-size:2.2rem; color:#bbb;">I'm a</h2>
-          <h1 class="fw-bold mb-3" style="font-size:3.5rem; color:#181828; letter-spacing:1px;">Web <span style="color:#7c3aed;">Developer</span></h1>
-          <p class="mb-4" style="font-size:1.2rem; color:#555; max-width: 500px;">.</p>
-          <div class="mb-4">
-            <a href="#" class="btn btn-outline-dark px-4 py-2 me-2" style="border-radius: 25px; font-weight: 500;">Get Started</a>
-            <a href="#" class="btn px-4 py-2" style="border-radius: 25px; background: #7c3aed; color: #fff; font-weight: 500;">View Portfolio</a>
-          </div>
-          <div class="mt-4">
-            <span style="color:#888;">Follow me on :</span>
-            <a href="https://www.linkedin.com/in/wildan-faerus-salzi-523265289/" target="_blank" rel="noopener" class="ms-2 me-1" style="color:#7c3aed; font-size:1.5rem;"><i class="bi bi-linkedin"></i></a>
-            <a href="https://github.com/wldnfaerusz" target="_blank" rel="noopener" class="me-1" style="color:#222; font-size:1.5rem;"><i class="bi bi-github"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Section Content (Tetap Ada, tapi setelah Hero) -->
-    <div id="about" class="container section text-center">
-        <h2>🙋 Tentang Saya</h2>
-        <p>Hello everyone, I am Wildan Faerus Salzi student of Information Technology and currently studying at Indraprasta PGRI University. I am a young man who has an interest in of information technology, especially in the field of Cybersecurity and Networks Engineer.</p>
-    </div>
+         </aside>
+      </section>
+   </main>
 
-    <div class="container section">
-        <h2>📚 Riwayat Pendidikan</h2>
-        <ul>
-            <li><strong>Universitas Indraprasta PGRI</strong> Teknik Informatika (2021-2025)</li>
-        </ul>
-    </div>
+   <footer class="site-footer container">
+      <p>Created By RevoU</p>
+   </footer>
 
-    <div id="portfolio" class="container section">
-        <h2>💻 Proyek</h2>
-        <div class="row">
-            <div class="col-md-4">
-                <div class="card p-3">
-                    <h5><strong>Cybersecurity</strong></h5>
-                    <p>As Cyber Security Engineer in Independent Study Program at PT Gama Multi, I gained a comprehensive understanding of cybersecurity fundamentals. Together with my team, I conducted a security audit and penetration testing on several Sulawesi Selatan district government website applications.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card p-3">
-                    <h5><strong>Proyek Tugas Akhir </strong></h5>
-                    <p>Membuat website sistem pakar untuk mendiagnosis penyakit pada lambung menggunakan laravel 10</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card p-3">
-                    <h5><strong>Tugas Mata Kuliah</strong></h5>
-                    <p>Membuat aplikasi Peminjaman buku di Perpustakaan menggunakan java netbeans </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container section">
-        <h2>🛠️ Skillset</h2>
-        <ul>
-            <li><strong>Programming Languages:</strong> Python, PHP, HTML, CSS</li>
-            <li><strong>Frameworks:</strong>Laravel</li>
-            <li><strong>Database:</strong> MySQL</li>
-            <li><strong>Soft Skills:</strong> Problem Solving, Teamwork</li>
-        </ul>
-    </div>
-
-    <div id="contact" class="container section text-center">
-      <h2>📬 Contact</h2>
-      <p></p>
-      <a href="mailto:wildanfaerussalzi@gmail.com" class="btn btn-primary" style="background:#7c3aed; border:none; border-radius:25px;">Email Me</a>
-    </div>
-
-    <footer>
-        <p><i class="bi bi-envelope-open-fill"></i> Email: <a href="mailto:wildanfaerussalzi@gmail.com" class="text-white">wildanfaerussalzi@gmail.com</a></p>
-        <p>&copy; 2025 Wildan Faerus Salzi</p>
-    </footer>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Smooth scroll for navbar links -->
-    <script>
-      document.querySelectorAll('a.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-          const href = this.getAttribute('href');
-          if(href.startsWith('#')) {
-            e.preventDefault();
-            const target = document.querySelector(href);
-            if(target) {
-              window.scrollTo({
-                top: target.offsetTop - 60,
-                behavior: 'smooth'
-              });
-            }
-          }
-        });
-      });
-    </script>
+   <script src="js/script.js"></script>
 </body>
 </html>
